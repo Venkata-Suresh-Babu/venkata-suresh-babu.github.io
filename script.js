@@ -1,3 +1,15 @@
+// Keep section links clear of the header when navigation wraps on smaller screens.
+const header = document.querySelector('header');
+function updateHeaderHeight() {
+  document.documentElement.style.setProperty('--header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+}
+updateHeaderHeight();
+if ('ResizeObserver' in window) {
+  new ResizeObserver(updateHeaderHeight).observe(header);
+} else {
+  window.addEventListener('resize', updateHeaderHeight);
+}
+
 const buttons = document.querySelectorAll('.filters button');
 buttons.forEach(button => button.onclick = () => {
   buttons.forEach(b => b.setAttribute('aria-pressed', b === button));

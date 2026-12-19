@@ -3,6 +3,7 @@
 }
 
 :root {
+  scroll-padding-top: var(--header-height, 86px);
   --navy: #081c2c;
   --mint: #68ebc9;
   --teal: #006c61;
@@ -25,6 +26,12 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 header,.hero,.contact {
